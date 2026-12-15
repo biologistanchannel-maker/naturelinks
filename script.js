@@ -197,6 +197,21 @@
     applyTheme(!document.documentElement.classList.contains("dark"));
   });
 
+  /* ---------------- Administrator sign-in dialog ---------------- */
+
+  var adminLoginDialog = document.getElementById("admin-login-dialog");
+  var adminLoginOpen = document.getElementById("admin-login-open");
+  var adminLoginClose = document.getElementById("admin-login-close");
+  var adminLoginStatus = document.getElementById("admin-login-status");
+
+  adminLoginOpen.addEventListener("click", function () {
+    adminLoginDialog.showModal();
+    if (!document.getElementById("admin-login-form").hidden) document.getElementById("admin-email").focus();
+  });
+  adminLoginClose.addEventListener("click", function () { adminLoginDialog.close(); });
+  adminLoginDialog.addEventListener("click", function (event) {
+    if (event.target === adminLoginDialog) adminLoginDialog.close();
+  });
   /* ---------------- Reading bar ---------------- */
 
   var readingFill = document.getElementById("reading-fill");

@@ -69,12 +69,18 @@
       </nav>
 
       <div class="header__tools">
+        <button class="menu-btn" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
         <div class="lang-switch" id="lang-switch">
-          <button data-lang="en" class="is-active">EN</button>
-          <button data-lang="ur">اردو</button>
-          <button data-lang="ps">پښتو</button>
+          <button data-lang="en" class="is-active" type="button">EN</button>
+          <button data-lang="ur" type="button">اردو</button>
+          <button data-lang="ps" type="button">پښتو</button>
         </div>
-        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+        <button class="admin-login-btn" id="admin-login-open" type="button" aria-haspopup="dialog" aria-controls="admin-login-dialog">
+          <span aria-hidden="true">♙</span><span class="admin-login-btn__label">Admin Login</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" type="button">
           <span class="icon-moon">🌙</span>
           <span class="icon-sun">☀️</span>
         </button>
@@ -82,17 +88,34 @@
     </div>
   </header>
 
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-menu__head">
+      <strong>Explore naturelink</strong>
+      <button class="mobile-menu__close" id="menu-close" type="button" aria-label="Close navigation menu">×</button>
+    </div>
+    <div class="mobile-menu__links">
+      <button data-scroll="map" type="button">Interactive Map Guide</button>
+      <button data-scroll="directory" type="button">Flora &amp; Fauna</button>
+      <button data-scroll="ethnobotany" type="button">Ethnobotany &amp; TEK</button>
+      <button data-scroll="quiz" type="button">Quiz Center</button>
+      <button data-scroll="research" type="button">Research Hub</button>
+      <button data-scroll="citizen" type="button">Community Ledgers</button>
+      <button data-scroll="contact" type="button">Contact Us</button>
+    </div>
+  </nav>
+  <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
+
   <!-- Mobile scroll nav -->
   <div class="mobile-nav">
     <div class="mobile-nav__label">Scroll Navigation Explorer</div>
     <div class="mobile-nav__scroller">
-      <button data-scroll="map">Map</button>
-      <button data-scroll="directory">Flora &amp; Fauna</button>
-      <button data-scroll="ethnobotany">Ethnobotany</button>
-      <button data-scroll="quiz">Quiz</button>
-      <button data-scroll="research">Research</button>
-      <button data-scroll="citizen">Sightings</button>
-      <button data-scroll="contact">Contact</button>
+      <button data-scroll="map" type="button">Map</button>
+      <button data-scroll="directory" type="button">Flora &amp; Fauna</button>
+      <button data-scroll="ethnobotany" type="button">Ethnobotany</button>
+      <button data-scroll="quiz" type="button">Quiz</button>
+      <button data-scroll="research" type="button">Research</button>
+      <button data-scroll="citizen" type="button">Sightings</button>
+      <button data-scroll="contact" type="button">Contact</button>
     </div>
   </div>
 
@@ -508,8 +531,29 @@
     </div>
   </footer>
 
+  <dialog class="admin-dialog" id="admin-login-dialog" aria-labelledby="admin-login-title">
+    <div class="admin-dialog__head">
+      <div>
+        <span class="kicker">Restricted access</span>
+        <h2 id="admin-login-title">Administrator login</h2>
+      </div>
+      <button class="admin-dialog__close" id="admin-login-close" type="button" aria-label="Close administrator login">×</button>
+    </div>
+    <p class="admin-dialog__notice">Sign in with an administrator account created in Firebase Authentication. Only accounts you provision should be granted administrative access.</p>
+    <form id="admin-login-form">
+      <label for="admin-email">Administrator email</label>
+      <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="admin@example.org" required />
+      <label for="admin-password">Password</label>
+      <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+      <button class="btn btn--primary admin-dialog__submit" id="admin-login-submit" type="submit">Sign in</button>
+    </form>
+    <p class="admin-dialog__status" id="admin-login-status" role="status" aria-live="polite" hidden></p>
+    <button class="btn admin-dialog__logout" id="admin-logout" type="button" hidden>Sign out</button>
+  </dialog>
+
   <button class="scroll-top" id="scroll-top" title="Scroll to Top" aria-label="Scroll to top">↑</button>
 
   <script src="script.js" defer></script>
+  <script type="module" src="firebase.js"></script>
 </body>
 </html>
