@@ -9,6 +9,19 @@
 
   /* ---------------- Data ---------------- */
 
+  var IMAGES = {
+    barberry: new URL("./images/barberry-700.webp", import.meta.url).href,
+    barberryLarge: new URL("./images/barberry-1248.webp", import.meta.url).href,
+    chilghoza: new URL("./images/chilghoza.webp", import.meta.url).href,
+    deodar: new URL("./images/deodar.webp", import.meta.url).href,
+    mountain: new URL("./images/mountain.webp", import.meta.url).href,
+    snowLeopard: new URL("./images/snow-leopard.webp", import.meta.url).href,
+    markhor: new URL("./images/markhor.webp", import.meta.url).href,
+    bear: new URL("./images/bear.webp", import.meta.url).href,
+    monal: new URL("./images/monal.webp", import.meta.url).href,
+    kumrat: new URL("./images/kumrat.webp", import.meta.url).href
+  };
+
   var DISTRICTS = [
     { id: "chitral", name: "Chitral", capital: "Chitral Town", altitude: "1,500m - 7,708m (Tirich Mir)",
       keySpecies: ["Snow Leopard", "Kashmir Markhor", "Chilghoza Pine", "Barberry"],
@@ -48,7 +61,7 @@
       medicinalImportance: "Rich in Berberine alkaloids, possessing strong antimicrobial, wound-healing, and diabetes-modulating properties validated in molecular pharmacology.",
       harvestingPractices: "Roots should be selectively harvested only in late autumn when the plant of Berberis is dormant, taking care to extract only a portion of the mature roots and leaving the central root crown intact to guarantee sustainable regeneration.",
       description: "A spiny, deciduous evergreen shrub reaching up to 3 meters with yellow wood, highly adapted to dry slopes. Produces bright yellow flowers and bluish-black edible acidic berries loved by local mountain birds.",
-      image: "images/barberry-700.webp", imageSrcset: "images/barberry-700.webp 700w, images/barberry-1248.webp 1248w", districts: ["Swat", "Upper Dir", "Lower Dir", "Chitral", "Shangla"] },
+      image: IMAGES.barberry, imageSrcset: IMAGES.barberry + " 700w, " + IMAGES.barberryLarge + " 1248w", districts: ["Swat", "Upper Dir", "Lower Dir", "Chitral", "Shangla"] },
     { id: "f2", scientificName: "Pinus gerardiana", commonName: "Chilghoza Pine", localName: "Chilghoza",
       family: "Pinaceae", category: "flora", subCategory: "Conifer Tree", conservationStatus: "NT",
       habitat: "Dry temperate sub-alpine areas of South Chitral, Upper Dir, and neighboring mountains, surviving intense cold at 2,000m to 3,350m.",
@@ -56,7 +69,7 @@
       medicinalImportance: "Contains rich monounsaturated fatty acids like pinolenic acid, antioxidants, and trace elements that reduce LDL cholesterol and improve respiratory strength in higher altitudes.",
       harvestingPractices: "Traditional cone picking must be executed by local cooperatives using specialized canvas bags instead of cutting green branches, leaving at least 15% of the pine cones intact to allow natural seed dispersal and forest regeneration.",
       description: "A slow-growing medium pine tree characterized by smooth, papery, peeling bark that sheds to reveal silver-green patches. Famous worldwide for its highly prized, edible elongated pine nuts.",
-      image: "images/chilghoza.webp", districts: ["Chitral", "Upper Dir"] },
+      image: IMAGES.chilghoza, districts: ["Chitral", "Upper Dir"] },
     { id: "f3", scientificName: "Cedrus deodara", commonName: "Deodar Cedar", localName: "Deodar / Yarokh",
       family: "Pinaceae", category: "flora", subCategory: "National Icon Conifer", conservationStatus: "LC",
       habitat: "Prevalent across Kumrat Valley, Kalam, Swat, and Upper Dir sub-alpine moist forests. Prefers rich humid slopes from 1,500m to 3,200m.",
@@ -64,7 +77,7 @@
       medicinalImportance: "The essential oil extracted from Deodar wood contains powerful cedrol, carrying antiseptic, anti-inflammatory, and insecticidal properties.",
       harvestingPractices: "Commercial logging is strictly prohibited by government bans. Harvesting must be limited only to dry fallen branches. naturelink works to build youth forest squads to guard mature stands in Kumrat Valley.",
       description: "The magnificent National Tree of Pakistan. An evergreen conifer with majestic spreading crown, long needles, and deeply furrowed dark-gray bark. Grows into giant towers surviving up to 800 years.",
-      image: "images/deodar.webp", districts: ["Swat", "Upper Dir", "Kalam", "Kumrat Valley", "Lower Dir", "Chitral", "Shangla"] },
+      image: IMAGES.deodar, districts: ["Swat", "Upper Dir", "Kalam", "Kumrat Valley", "Lower Dir", "Chitral", "Shangla"] },
     { id: "f4", scientificName: "Saussurea lappa", commonName: "Costus Root", localName: "Kuth / Qust",
       family: "Asteraceae", category: "flora", subCategory: "Endangered Herb", conservationStatus: "EN",
       habitat: "Sub-alpine meadows near moist glaciers and heavy high snowfields in Shangla, Kalam mountains, and high alpine ridges.",
@@ -72,7 +85,7 @@
       medicinalImportance: "Contains costunolide lactones, exhibiting high anti-ulcer, anti-inflammatory, and strong bronchodilator therapeutic effects.",
       harvestingPractices: "Wild collection is banned globally under CITES due to risk of imminent extinction. Only licensed, community-cultivated highland farms initiated by naturelink are allowed to harvest the roots.",
       description: "An upright perennial herb growing up to 2 meters with large, heart-shaped leaves and dense, purple-black flower heads clustering tightly at the top of stem.",
-      image: "images/mountain.webp", districts: ["Shangla", "Swat", "Buner"] }
+      image: IMAGES.mountain, districts: ["Shangla", "Swat", "Buner"] }
   ];
 
   var FAUNA = [
@@ -80,22 +93,22 @@
       family: "Felidae", category: "fauna", subCategory: "Mammal", conservationStatus: "VU",
       habitat: "High alpine ridges and steep rocky scree above the tree line in Chitral Gol National Park and Kalam mountains, hunting at altitudes up to 5,500m.",
       description: "Known as the \"Ghost of the Mountains.\" A majestic cat with highly insulated thick smoky-gray fur patterned with dark rosettes, extremely long muscular tail for balance, and wide paws acting as natural snowshoes. Under immense climate stress.",
-      image: "images/snow-leopard.webp", districts: ["Chitral", "Swat", "Upper Dir"] },
+      image: IMAGES.snowLeopard, districts: ["Chitral", "Swat", "Upper Dir"] },
     { id: "a2", scientificName: "Capra falconeri cashmiriensis", commonName: "Kashmir Markhor", localName: "Mairkhwar / Markhor",
       family: "Bovidae", category: "fauna", subCategory: "Mammal", conservationStatus: "NT",
       habitat: "Deep rugged gorges with precipitous cliffs, rocky slopes, and sparse oak scrub forests in Chitral, Kalam, and Lower Dir cliff lands.",
       description: "The magnificent National Animal of Pakistan. Features legendary long, corkscrew-shaped horns that can grow up to 160 cm in males, and a long white shaggy beard. Community conservancies have successfully curbed historic poaching.",
-      image: "images/markhor.webp", districts: ["Chitral", "Swat", "Lower Dir"] },
+      image: IMAGES.markhor, districts: ["Chitral", "Swat", "Lower Dir"] },
     { id: "a3", scientificName: "Ursus thibetanus", commonName: "Asiatic Black Bear", localName: "Kala Reech / Janglee Khars",
       family: "Ursidae", category: "fauna", subCategory: "Mammal", conservationStatus: "VU",
       habitat: "Moist broadleaved and coniferous forest zones of Kumrat Valley, Shangla, and dense high forests of Kalam.",
       description: "Characterized by a unique cream-white \"V\" or crescent patch on its chest. Known locally to forage on acorns, berries, wild honey, and crop fields, occasionally breeding human-wildlife conflicts due to agricultural expansions.",
-      image: "images/bear.webp", districts: ["Swat", "Upper Dir", "Kumrat Valley", "Shangla"] },
+      image: IMAGES.bear, districts: ["Swat", "Upper Dir", "Kumrat Valley", "Shangla"] },
     { id: "a4", scientificName: "Lophophorus impejanus", commonName: "Himalayan Monal", localName: "Monal / Sunayhar",
       family: "Phasianidae", category: "fauna", subCategory: "Bird", conservationStatus: "LC",
       habitat: "Open sub-alpine meadows, conifer and oak undergrowth at altitudes of 2,400m to 4,500m in Swat, Kalam, and Upper Dir meadows.",
       description: "A stunning bird with iridescent metallic-colored feathers. The male displays a brilliant spectrum of bronze, green, purple, and blue plumage with an elegant crested wire tuft, while the female is camouflaged in speckled brown feathers.",
-      image: "images/monal.webp", districts: ["Swat", "Upper Dir", "Kalam", "Chitral"] }
+      image: IMAGES.monal, districts: ["Swat", "Upper Dir", "Kalam", "Chitral"] }
   ];
 
   var REMEDIES = [
@@ -124,11 +137,11 @@
     { name: "Chitral Gol National Park", area: "7,750 Hectares", altitude: "3,200m - 5,000m",
       focus: "Snow Leopard & Kashmir Markhor",
       info: "A high alpine river basin fenced by steep cliffs, representing the absolute last stronghold of pure Kashmir Markhor genetics in Pakistan.",
-      image: "images/mountain.webp" },
+      image: IMAGES.mountain },
     { name: "Kumrat Forest Conservation reserve", area: "12,500 Hectares", altitude: "2,100m - 4,200m",
       focus: "Asiatic Black Bear & Deodar Cedar",
       info: "Known for spectacular dense coniferous canopies and alpine marshes supporting critical wild carnivore gene pools under heavy protection.",
-      image: "images/kumrat.webp" }
+      image: IMAGES.kumrat }
   ];
 
   var PARTNERS = [
@@ -162,14 +175,14 @@
 
   function sightingImage(name) {
     var n = (name || "").toLowerCase();
-    if (n.indexOf("monal") >= 0 || n.indexOf("pheasant") >= 0) return "images/monal.webp";
-    if (n.indexOf("berberis") >= 0 || n.indexOf("barberry") >= 0) return "images/barberry-700.webp";
-    if (n.indexOf("markhor") >= 0) return "images/markhor.webp";
-    if (n.indexOf("snow") >= 0 || n.indexOf("leopard") >= 0) return "images/snow-leopard.webp";
-    if (n.indexOf("bear") >= 0) return "images/bear.webp";
-    if (n.indexOf("pine") >= 0 || n.indexOf("chilghoza") >= 0) return "images/chilghoza.webp";
-    if (n.indexOf("cedar") >= 0 || n.indexOf("deodar") >= 0) return "images/deodar.webp";
-    return "images/mountain.webp";
+    if (n.indexOf("monal") >= 0 || n.indexOf("pheasant") >= 0) return IMAGES.monal;
+    if (n.indexOf("berberis") >= 0 || n.indexOf("barberry") >= 0) return IMAGES.barberry;
+    if (n.indexOf("markhor") >= 0) return IMAGES.markhor;
+    if (n.indexOf("snow") >= 0 || n.indexOf("leopard") >= 0) return IMAGES.snowLeopard;
+    if (n.indexOf("bear") >= 0) return IMAGES.bear;
+    if (n.indexOf("pine") >= 0 || n.indexOf("chilghoza") >= 0) return IMAGES.chilghoza;
+    if (n.indexOf("cedar") >= 0 || n.indexOf("deodar") >= 0) return IMAGES.deodar;
+    return IMAGES.mountain;
   }
 
   function statusClass(status) {
