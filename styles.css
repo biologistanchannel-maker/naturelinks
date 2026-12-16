@@ -375,6 +375,40 @@ html.dark .icon-btn .icon-moon { display: none; }
 html.dark .admin-login-btn { background: rgba(6,78,59,.35); color: var(--emerald-300); border-color: rgba(16,185,129,.25); }
 html.dark .admin-login-btn:hover { background: rgba(6,78,59,.65); }
 
+.admin-dashboard {
+  position: relative;
+  z-index: 20;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.admin-dashboard[hidden] { display: none; }
+.admin-dashboard__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.admin-dashboard__head h2 { margin-top: .25rem; font-family: var(--font-serif); font-size: 1.5rem; }
+.admin-dashboard__head p { margin-top: .35rem; color: var(--text-muted); font-size: .8rem; }
+.admin-dashboard__badge { padding: .45rem .7rem; border: 1px solid rgba(16,185,129,.3); border-radius: 999px; color: var(--emerald-700); font-size: .7rem; font-weight: 700; white-space: nowrap; }
+html.dark .admin-dashboard__badge { color: var(--emerald-300); }
+.admin-dashboard__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
+.admin-dashboard__option { display: flex; align-items: center; gap: .75rem; min-height: 4.25rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface-2); color: var(--text); text-align: left; transition: background .2s, border-color .2s; }
+.admin-dashboard__option > span:first-child { font-size: 1.25rem; }
+.admin-dashboard__option strong, .admin-dashboard__option small { display: block; }
+.admin-dashboard__option strong { font-size: .8rem; }
+.admin-dashboard__option small { margin-top: .2rem; color: var(--text-muted); font-size: .65rem; }
+.admin-dashboard__option:hover, .admin-dashboard__option.is-active { border-color: var(--emerald-500); background: var(--emerald-50); }
+html.dark .admin-dashboard__option:hover, html.dark .admin-dashboard__option.is-active { background: rgba(6,78,59,.4); }
+.admin-upload-form { display: flex; flex-direction: column; gap: .5rem; margin-top: .9rem; padding: 1rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface-2); }
+.admin-upload-form[hidden] { display: none; }
+.admin-upload-form h3 { font-family: var(--font-serif); font-size: 1.05rem; }
+.admin-upload-form label { margin-top: .25rem; font-size: .72rem; font-weight: 700; }
+.admin-upload-form input, .admin-upload-form select { width: 100%; min-height: 2.7rem; padding: .55rem .65rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); color: var(--text); }
+.admin-upload-form button[type="submit"] { justify-content: center; margin-top: .35rem; }
+.admin-upload-form progress { width: 100%; height: .55rem; accent-color: var(--emerald-600); }
+.admin-upload-form progress[hidden] { display: none; }
+.admin-upload-form__hint, .admin-upload-form__status { color: var(--text-muted); font-size: .72rem; line-height: 1.5; }
+.admin-upload-form__status[hidden] { display: none; }
+.admin-upload-form__status[role="alert"] { color: #b91c1c; }
+html.dark .admin-upload-form__status[role="alert"] { color: #fca5a5; }
+
 .admin-dialog {
   width: min(92vw, 27rem);
   max-width: none;
@@ -402,8 +436,13 @@ html.dark .admin-dialog__status { color: var(--emerald-300); }
 .admin-dialog__logout:hover { background: var(--surface-2); }
 
 @media (max-width: 640px) {
-  .admin-login-btn { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1rem; }
-  .admin-login-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .admin-login-btn { max-width: 7rem; height: 2.75rem; padding: 0 .45rem; font-size: .6rem; overflow: hidden; }
+  .admin-login-btn__label { max-width: 5rem; overflow: hidden; text-overflow: ellipsis; }
+  .admin-dashboard { padding: 1rem 0; }
+  .admin-dashboard__head { align-items: flex-start; }
+  .admin-dashboard__head h2 { font-size: 1.25rem; }
+  .admin-dashboard__options { grid-template-columns: 1fr; }
+  .admin-dashboard__option { min-height: 3.75rem; }
   .admin-dialog { padding: 1.2rem; }
 }
 
@@ -1262,11 +1301,20 @@ html.dark .park-card__meta .em { color: var(--emerald-400); }
 .card--partners { grid-column: span 6; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
 .card__icon { font-size: 1.25rem; color: var(--emerald-600); margin-bottom: .375rem; display: inline-block; }
 .downloads { margin-top: 1rem; display: flex; flex-direction: column; gap: .625rem; }
+.downloads__heading { margin-top: 1.25rem; font-size: .82rem; font-weight: 700; }
+.research-pdf-actions { margin: 1rem 0; }
+.research-pdf-actions[hidden] { display: none; }
+.research-pdf-actions > button { margin-bottom: .75rem; }
+.research-uploads__status { margin-top: .75rem; color: var(--text-muted); font-size: .72rem; line-height: 1.5; }
+.research-uploads__status[hidden] { display: none; }
+.research-uploads__status[role="alert"] { color: #b91c1c; }
+html.dark .research-uploads__status[role="alert"] { color: #fca5a5; }
 .download {
   padding: .875rem; background: rgba(250,250,249,.5);
   border: 1px solid var(--border); border-radius: 1rem;
   display: flex; align-items: center; justify-content: space-between;
   font-size: .75rem; font-weight: 600; transition: all .2s; cursor: pointer;
+  color: inherit; text-decoration: none;
 }
 .download:hover { background: var(--emerald-500); color: #fff; border-color: var(--emerald-500); }
 .download__icon { padding: .5rem; background: var(--emerald-50); color: var(--emerald-600); border-radius: .5rem; }

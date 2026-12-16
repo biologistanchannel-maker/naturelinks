@@ -197,21 +197,6 @@
     applyTheme(!document.documentElement.classList.contains("dark"));
   });
 
-  /* ---------------- Administrator sign-in dialog ---------------- */
-
-  var adminLoginDialog = document.getElementById("admin-login-dialog");
-  var adminLoginOpen = document.getElementById("admin-login-open");
-  var adminLoginClose = document.getElementById("admin-login-close");
-  var adminLoginStatus = document.getElementById("admin-login-status");
-
-  adminLoginOpen.addEventListener("click", function () {
-    adminLoginDialog.showModal();
-    if (!document.getElementById("admin-login-form").hidden) document.getElementById("admin-email").focus();
-  });
-  adminLoginClose.addEventListener("click", function () { adminLoginDialog.close(); });
-  adminLoginDialog.addEventListener("click", function (event) {
-    if (event.target === adminLoginDialog) adminLoginDialog.close();
-  });
   /* ---------------- Reading bar ---------------- */
 
   var readingFill = document.getElementById("reading-fill");
@@ -432,6 +417,25 @@
         "</div></div>";
     }).join("");
   }
+
+  var speciesImageTarget = document.getElementById("species-image-target");
+  FLORA.concat(FAUNA).forEach(function (species) {
+    var option = document.createElement("option");
+    option.value = species.id;
+    option.textContent = (species.category === "flora" ? "Flora — " : "Fauna — ") + species.commonName;
+    speciesImageTarget.appendChild(option);
+  });
+
+  window.addEventListener("naturelinks:species-image-overrides", function (event) {
+    var overrides = event.detail || {};
+    FLORA.concat(FAUNA).forEach(function (species) {
+      if (Object.prototype.hasOwnProperty.call(overrides, species.id)) {
+        species.image = overrides[species.id];
+        species.imageSrcset = "";
+      }
+    });
+    renderSpecies();
+  });
 
   document.getElementById("dir-tabs").addEventListener("click", function (e) {
     var btn = e.target.closest(".tab");

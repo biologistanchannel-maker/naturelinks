@@ -88,6 +88,43 @@
     </div>
   </header>
 
+  <section class="admin-dashboard" id="admin-dashboard" aria-labelledby="admin-dashboard-title" hidden>
+    <div class="container">
+      <div class="admin-dashboard__head">
+        <div>
+          <span class="kicker">Administrator workspace</span>
+          <h2 id="admin-dashboard-title">Welcome, <span id="admin-dashboard-name"></span></h2>
+          <p>Choose what you want to add to the public site.</p>
+        </div>
+        <span class="admin-dashboard__badge">Administrator</span>
+      </div>
+      <div class="admin-dashboard__options">
+        <button class="admin-dashboard__option" id="admin-open-pdf" type="button" aria-controls="admin-pdf-form" aria-expanded="false">
+          <span aria-hidden="true">📄</span>
+          <span><strong>Upload research PDF</strong><small>Publish a paper in Research Hub</small></span>
+        </button>
+        <button class="admin-dashboard__option" id="admin-open-image" type="button" aria-controls="admin-image-form" aria-expanded="false">
+          <span aria-hidden="true">🖼️</span>
+          <span><strong>Upload species image</strong><small>Update a Flora or Fauna card image</small></span>
+        </button>
+      </div>
+
+      <form class="admin-upload-form" id="admin-image-form" hidden>
+        <h3>Upload a Flora or Fauna image</h3>
+        <p class="admin-upload-form__hint">Choose an existing entry. Its current names and research details will remain unchanged.</p>
+        <label for="species-image-target">Existing species</label>
+        <select id="species-image-target" required>
+          <option value="">Select a species</option>
+        </select>
+        <label for="species-image-file">Image file (JPG, PNG, or WebP; maximum 10 MB)</label>
+        <input id="species-image-file" type="file" accept="image/jpeg,image/png,image/webp" required />
+        <button class="btn btn--primary" id="species-image-submit" type="submit">Upload image</button>
+        <progress id="species-image-progress" hidden></progress>
+        <p class="admin-upload-form__status" id="species-image-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-menu__head">
       <strong>Explore naturelink</strong>
@@ -358,6 +395,22 @@
             <h3 class="card__title">Research Download Center &amp; Syllabi</h3>
             <p class="card__desc">Download our physical scientific handbooks prepared by naturelink coordinators to help high-altitude foragers and university scholars.</p>
             <div class="downloads" id="downloads"></div>
+            <div class="research-pdf-actions" id="research-pdf-actions" hidden>
+              <button class="btn btn--primary" id="research-pdf-open" type="button" aria-controls="admin-pdf-form" aria-expanded="false">Upload research PDF</button>
+              <form class="admin-upload-form" id="admin-pdf-form" hidden>
+                <h3>Upload research PDF</h3>
+                <label for="research-pdf-title">Research title</label>
+                <input id="research-pdf-title" type="text" maxlength="120" required />
+                <label for="research-pdf-file">PDF file (maximum 20 MB)</label>
+                <input id="research-pdf-file" type="file" accept=".pdf,application/pdf" required />
+                <button class="btn btn--primary" id="research-pdf-submit" type="submit">Upload PDF</button>
+                <progress id="research-pdf-progress" hidden></progress>
+                <p class="admin-upload-form__status" id="research-pdf-status" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+            <h4 class="downloads__heading">Uploaded research PDFs</h4>
+            <p class="research-uploads__status" id="uploaded-research-status" role="status" aria-live="polite">Loading uploaded research…</p>
+            <div class="downloads" id="uploaded-research-downloads"></div>
             <div class="note">⚠️ These files are strictly copyrighted under the scientific guidelines of the British Council naturelink and Peshawar Biological Conservancies.</div>
           </div>
 
@@ -539,7 +592,7 @@
       </div>
       <button class="admin-dialog__close" id="admin-login-close" type="button" aria-label="Close administrator login">×</button>
     </div>
-    <p class="admin-dialog__notice">Sign in with an administrator account created in Firebase Authentication. Only accounts you provision should be granted administrative access.</p>
+    <p class="admin-dialog__notice">Sign in with an administrator account. Administrator access is verified by Supabase app metadata.</p>
     <form id="admin-login-form">
       <label for="admin-email">Administrator email</label>
       <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="admin@example.org" required />
@@ -553,7 +606,7 @@
 
   <button class="scroll-top" id="scroll-top" title="Scroll to Top" aria-label="Scroll to top">↑</button>
 
-  <script src="script.js" defer></script>
-  <script type="module" src="firebase.js"></script>
+  <script type="module" src="/script.js"></script>
+  <script type="module" src="/supabase.js"></script>
 </body>
 </html>
